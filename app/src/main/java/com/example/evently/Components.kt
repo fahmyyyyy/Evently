@@ -8,6 +8,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 
 @Composable
 fun AppButton(
@@ -31,7 +33,8 @@ fun AppTextField(
     onValueChange: (String) -> Unit,
     label: String,
     modifier: Modifier = Modifier,
-    error: String? = null
+    error: String? = null,
+    isPassword: Boolean = false
 ) {
     OutlinedTextField(
         value = value,
@@ -39,6 +42,7 @@ fun AppTextField(
         label = { Text(label) },
         isError = error != null,
         supportingText = { if (error != null) Text(error) },
+        visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None,
         singleLine = true,
         modifier = modifier.fillMaxWidth()
     )
