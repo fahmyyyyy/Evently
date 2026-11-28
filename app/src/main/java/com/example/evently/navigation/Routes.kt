@@ -1,4 +1,4 @@
-package com.example.evently
+package com.example.evently.navigation
 
 object Routes {
     const val SPLASH = "splash"

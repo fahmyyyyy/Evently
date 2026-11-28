@@ -1,4 +1,4 @@
-package com.example.evently
+package com.example.evently.ui
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height

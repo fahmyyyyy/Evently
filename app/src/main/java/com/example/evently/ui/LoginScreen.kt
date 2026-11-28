@@ -1,4 +1,4 @@
-package com.example.evently
+package com.example.evently.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.clickable
+
 @Composable
 fun LoginScreen(
     onLoginSuccess: () -> Unit,

@@ -1,4 +1,4 @@
-package com.example.evently
+package com.example.evently.data
 import androidx.compose.runtime.mutableStateListOf
 data class User(val name: String,val email: String, val password: String)
 object UserStore {
