@@ -14,6 +14,7 @@ import com.example.evently.ui.LoginScreen
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
+import com.example.evently.ui.ForgotPasswordScreen
 
 @Composable
 fun AppNavigation() {
@@ -46,11 +47,13 @@ fun AppNavigation() {
                             popUpTo(Routes.LOGIN) { inclusive = true }
                         }
                     },
-                    onGoToRegister = { navController.navigate(Routes.REGISTER) }
+                    onGoToRegister = { navController.navigate(Routes.REGISTER) },
+                    onForgotPassword = { navController.navigate(Routes.FORGOT_PASSWORD) }
                 )
             }
             composable(Routes.REGISTER) { Text("Register") }
-            composable(Routes.FORGOT_PASSWORD) { Text("Forgot Password") }
+            composable(Routes.FORGOT_PASSWORD) {
+                ForgotPasswordScreen(onBack = {navController.popBackStack()})}
             composable(Routes.HOME) { Text("Home") }
         }
     }
