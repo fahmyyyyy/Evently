@@ -1,46 +1,50 @@
 package com.example.evently.navigation
 
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.Button
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.evently.ui.ForgotPasswordScreen
 import com.example.evently.ui.HomeScreen
 import com.example.evently.ui.LoginScreen
+import com.example.evently.ui.OnboardingScreen
 import com.example.evently.ui.RegisterScreen
-import kotlinx.coroutines.delay
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.Modifier
+import com.example.evently.ui.SplashScreen
 
 @Composable
-fun AppNavigation() {
+fun AppNavigation(
+    darkTheme: Boolean,
+    onThemeChange: (Boolean) -> Unit
+) {
     val navController = rememberNavController()
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         NavHost(navController = navController, startDestination = Routes.SPLASH) {
             composable(Routes.SPLASH) {
-                LaunchedEffect(Unit) {
-                    delay(2000)
-                    navController.navigate(Routes.ONBOARDING) {
-                        popUpTo(Routes.SPLASH) { inclusive = true }
+                // Task #2: Splash stays 2 seconds, then goes straight to Onboarding.
+                SplashScreen(
+                    darkTheme = darkTheme,
+                    onTimeout = {
+                        navController.navigate(Routes.ONBOARDING) {
+                            popUpTo(Routes.SPLASH) { inclusive = true }
+                        }
                     }
-                }
-                Text("Splash")
+                )
             }
             composable(Routes.ONBOARDING) {
-                Column {
-                    Text("Onboarding")
-                    Button(onClick = {
+                OnboardingScreen(
+                    darkTheme = darkTheme,
+                    onThemeChange = onThemeChange,
+                    onFinish = {
+                        // Task #3 calls this from Skip / Get Started.
                         navController.navigate(Routes.LOGIN) {
                             popUpTo(Routes.ONBOARDING) { inclusive = true }
                         }
-                    }) { Text("Skip") }
-                }
+                    }
+                )
             }
             composable(Routes.LOGIN) {
                 LoginScreen(
@@ -64,7 +68,8 @@ fun AppNavigation() {
                 )
             }
             composable(Routes.FORGOT_PASSWORD) {
-                ForgotPasswordScreen(onBack = {navController.popBackStack()})}
+                ForgotPasswordScreen(onBack = { navController.popBackStack() })
+            }
             composable(Routes.HOME) {
                 HomeScreen(
                     onLogout = {
