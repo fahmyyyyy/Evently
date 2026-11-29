@@ -7,10 +7,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -37,8 +35,6 @@ fun SplashScreen(
     onTimeout: () -> Unit
 ) {
     val logoRes = if (darkTheme) R.drawable.logo_evently_dark else R.drawable.logo_evently_light
-    val routeRes = if (darkTheme) R.drawable.logo_route_dark else R.drawable.logo_route_light
-
     val logoAlpha = remember { Animatable(0f) }
     val logoScale = remember { Animatable(0.8f) }
 
@@ -74,13 +70,6 @@ fun SplashScreen(
                 .padding(bottom = 48.dp)
                 .graphicsLayer { alpha = logoAlpha.value }
         ) {
-            Image(
-                painter = painterResource(routeRes),
-                contentDescription = "Route",
-                contentScale = ContentScale.FillHeight,
-                modifier = Modifier.height(30.dp)
-            )
-            Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = "Supervised by Mohamed Fahmy, Yousef Mohamed, Abdullah Essam, Khaled Eldesoky, Ahmed Elomda",
                 fontSize = 12.sp,

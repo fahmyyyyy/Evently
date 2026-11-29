@@ -35,6 +35,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.evently.R
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 
 
 data class OnboardingItem(
@@ -88,28 +91,73 @@ fun OnboardingScreen(
 ) {
     val pagerState = rememberPagerState(pageCount = { 1 + onboardingItems.size })
     val scope = rememberCoroutineScope()
+    val lastPage = onboardingItems.size
+    val current = pagerState.currentPage
 
-    HorizontalPager(
-        state = pagerState,
-        modifier = Modifier.fillMaxSize()
-    ) { page ->
-        if (page == 0) {
-            PersonalizePage(
-                darkTheme = darkTheme,
-                onThemeChange = onThemeChange,
-                onLetsStart = { scope.launch { pagerState.animateScrollToPage(1) } }
-            )
-        } else {
-            OnboardingPage(
-                item = onboardingItems[page - 1],
-                darkTheme = darkTheme
+    Box(modifier = Modifier.fillMaxSize()) {
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier.fillMaxSize()
+        ) { page ->
+            if (page == 0) {
+                PersonalizePage(
+                    darkTheme = darkTheme,
+                    onThemeChange = onThemeChange,
+                    onLetsStart = { scope.launch { pagerState.animateScrollToPage(1) } }
+                )
+            } else {
+                OnboardingPage(
+                    item = onboardingItems[page - 1],
+                    darkTheme = darkTheme
+                )
+            }
+        }
+
+        if (current in 1 until lastPage) {
+            Text(
+                text = "Skip",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(top = 48.dp, end = 24.dp)
+                    .clickable { onFinish() }
             )
         }
-    }
 
-    // TODO(#3): dots indicator bound to pagerState.currentPage (hidden on page 0),
-    // "Skip" top-right on pages 1..2, "Next" bottom button, and on the last page
-    // "Get Started" -> onFinish(). Navigation to Login is already wired in AppNavigation.
+        if (current >= 1) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .padding(start = 24.dp, end = 24.dp, bottom = 32.dp)
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (i in 1..lastPage) {
+                        Box(
+                            modifier = Modifier
+                                .size(if (i == current) 12.dp else 8.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    if (i == current) MaterialTheme.colorScheme.primary
+                                    else MaterialTheme.colorScheme.outline
+                                )
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(20.dp))
+                AppButton(
+                    text = if (current == lastPage) "Get Started" else "Next",
+                    onClick = {
+                        if (current == lastPage) onFinish()
+                        else scope.launch { pagerState.animateScrollToPage(current + 1) }
+                    }
+                )
+            }
+        }
+    }
 }
 
 /** One data-driven content page. Task #3 reuses this for the last two pages. */
