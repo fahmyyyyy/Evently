@@ -10,11 +10,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.evently.ui.ForgotPasswordScreen
+import com.example.evently.ui.HomeScreen
 import com.example.evently.ui.LoginScreen
+import com.example.evently.ui.RegisterScreen
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
-import com.example.evently.ui.ForgotPasswordScreen
 
 @Composable
 fun AppNavigation() {
@@ -51,10 +53,27 @@ fun AppNavigation() {
                     onForgotPassword = { navController.navigate(Routes.FORGOT_PASSWORD) }
                 )
             }
-            composable(Routes.REGISTER) { Text("Register") }
+            composable(Routes.REGISTER) {
+                RegisterScreen(
+                    onRegisterSuccess = {
+                        navController.navigate(Routes.HOME) {
+                            popUpTo(Routes.REGISTER) { inclusive = true }
+                        }
+                    },
+                    onBackToLogin = { navController.popBackStack() }
+                )
+            }
             composable(Routes.FORGOT_PASSWORD) {
                 ForgotPasswordScreen(onBack = {navController.popBackStack()})}
-            composable(Routes.HOME) { Text("Home") }
+            composable(Routes.HOME) {
+                HomeScreen(
+                    onLogout = {
+                        navController.navigate(Routes.LOGIN) {
+                            popUpTo(Routes.HOME) { inclusive = true }
+                        }
+                    }
+                )
+            }
         }
     }
 }
