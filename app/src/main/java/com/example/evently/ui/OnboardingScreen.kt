@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,299 +13,402 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.evently.R
+import com.example.evently.data.settings.LanguagePreferences
+import com.example.evently.ui.components.PrimaryButton
+import com.example.evently.ui.components.backIcon
+import com.example.evently.ui.theme.eventlyColors
 import kotlinx.coroutines.launch
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-
 
 data class OnboardingItem(
     val imageResLight: Int,
     val imageResDark: Int,
-    val title: String,
-    val description: String
+    val titleRes: Int,
+    val descriptionRes: Int
 )
 
-/** The 3 content pages, texts copied from the Figma file. */
 val onboardingItems = listOf(
     OnboardingItem(
         imageResLight = R.drawable.img_onb_2_light,
         imageResDark = R.drawable.img_onb_2_dark,
-        title = "Find Events That Inspire You",
-        description = "Dive into a world of events crafted to fit your unique interests. " +
-            "Whether you're into live music, art workshops, professional networking, or simply " +
-            "discovering new experiences, we have something for everyone. Our curated " +
-            "recommendations will help you explore, connect, and make the most of every " +
-            "opportunity around you."
+        titleRes = R.string.onb_title_1,
+        descriptionRes = R.string.onb_desc_1
     ),
     OnboardingItem(
         imageResLight = R.drawable.img_onb_3_light,
         imageResDark = R.drawable.img_onb_3_dark,
-        title = "Effortless Event Planning",
-        description = "Take the hassle out of organizing events with our all-in-one planning " +
-            "tools. From setting up invites and managing RSVPs to scheduling reminders and " +
-            "coordinating details, we've got you covered. Plan with ease and focus on what " +
-            "matters - creating an unforgettable experience for you and your guests."
+        titleRes = R.string.onb_title_2,
+        descriptionRes = R.string.onb_desc_2
     ),
     OnboardingItem(
         imageResLight = R.drawable.img_onb_4_light,
         imageResDark = R.drawable.img_onb_4_dark,
-        title = "Connect with Friends & Share Moments",
-        description = "Make every event memorable by sharing the experience with others. " +
-            "Our platform lets you invite friends, keep everyone in the loop, and celebrate " +
-            "moments together. Capture and share the excitement with your network, so you can " +
-            "relive the highlights and cherish the memories."
+        titleRes = R.string.onb_title_3,
+        descriptionRes = R.string.onb_desc_3
     )
 )
 
-/**
- * ONE HorizontalPager for the whole onboarding:
- * page 0 = Personalize (language + theme), pages 1..3 = OnboardingPage(item).
- */
 @Composable
 fun OnboardingScreen(
     darkTheme: Boolean,
     onThemeChange: (Boolean) -> Unit,
+    language: String,
+    onLanguageChange: (String) -> Unit,
     onFinish: () -> Unit
 ) {
     val pagerState = rememberPagerState(pageCount = { 1 + onboardingItems.size })
     val scope = rememberCoroutineScope()
     val lastPage = onboardingItems.size
-    val current = pagerState.currentPage
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        HorizontalPager(
-            state = pagerState,
-            modifier = Modifier.fillMaxSize()
-        ) { page ->
-            if (page == 0) {
-                PersonalizePage(
-                    darkTheme = darkTheme,
-                    onThemeChange = onThemeChange,
-                    onLetsStart = { scope.launch { pagerState.animateScrollToPage(1) } }
-                )
-            } else {
-                OnboardingPage(
-                    item = onboardingItems[page - 1],
-                    darkTheme = darkTheme
-                )
-            }
-        }
-
-        if (current in 1 until lastPage) {
-            Text(
-                text = "Skip",
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(top = 48.dp, end = 24.dp)
-                    .clickable { onFinish() }
+    HorizontalPager(
+        state = pagerState,
+        modifier = Modifier.fillMaxSize()
+    ) { page ->
+        if (page == 0) {
+            PersonalizePage(
+                darkTheme = darkTheme,
+                onThemeChange = onThemeChange,
+                language = language,
+                onLanguageChange = onLanguageChange,
+                onLetsStart = { scope.launch { pagerState.animateScrollToPage(1) } }
             )
-        }
-
-        if (current >= 1) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .padding(start = 24.dp, end = 24.dp, bottom = 32.dp)
-            ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (i in 1..lastPage) {
-                        Box(
-                            modifier = Modifier
-                                .size(if (i == current) 12.dp else 8.dp)
-                                .clip(CircleShape)
-                                .background(
-                                    if (i == current) MaterialTheme.colorScheme.primary
-                                    else MaterialTheme.colorScheme.outline
-                                )
-                        )
+        } else {
+            OnboardingPage(
+                item = onboardingItems[page - 1],
+                index = page,
+                lastPage = lastPage,
+                darkTheme = darkTheme,
+                onBack = { scope.launch { pagerState.animateScrollToPage(page - 1) } },
+                onSkip = onFinish,
+                onNext = {
+                    if (page == lastPage) {
+                        onFinish()
+                    } else {
+                        scope.launch { pagerState.animateScrollToPage(page + 1) }
                     }
                 }
-                Spacer(modifier = Modifier.height(20.dp))
-                AppButton(
-                    text = if (current == lastPage) "Get Started" else "Next",
-                    onClick = {
-                        if (current == lastPage) onFinish()
-                        else scope.launch { pagerState.animateScrollToPage(current + 1) }
-                    }
-                )
-            }
+            )
         }
     }
 }
 
-/** One data-driven content page. Task #3 reuses this for the last two pages. */
 @Composable
-fun OnboardingPage(
+private fun OnboardingPage(
     item: OnboardingItem,
-    darkTheme: Boolean
+    index: Int,
+    lastPage: Int,
+    darkTheme: Boolean,
+    onBack: () -> Unit,
+    onSkip: () -> Unit,
+    onNext: () -> Unit
 ) {
+    val c = eventlyColors()
     Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 24.dp)
+            .background(c.page)
+            .padding(horizontal = 16.dp)
     ) {
-        Spacer(modifier = Modifier.height(72.dp))
-        Image(
-            painter = painterResource(if (darkTheme) item.imageResDark else item.imageResLight),
-            contentDescription = item.title,
-            contentScale = ContentScale.Fit,
+        Spacer(Modifier.height(24.dp))
+        Header(
+            showBack = index > 1,
+            showSkip = index == 1,
+            onBack = onBack,
+            onSkip = onSkip
+        )
+        Spacer(Modifier.height(8.dp))
+        OnboardingIllustration(
+            imageRes = if (darkTheme) item.imageResDark else item.imageResLight,
+            contentDescription = stringResource(item.titleRes),
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f)
+                .height(320.dp)
         )
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(Modifier.height(16.dp))
         Text(
-            text = item.title,
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground,
-            textAlign = TextAlign.Center
+            text = stringResource(item.titleRes),
+            fontSize = 20.sp,
+            lineHeight = 28.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = c.text
         )
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(Modifier.height(8.dp))
         Text(
-            text = item.description,
+            text = stringResource(item.descriptionRes),
             fontSize = 14.sp,
-            lineHeight = 22.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center
+            lineHeight = 24.sp,
+            color = c.body
         )
-        // Space kept for task #3's dots + Next/Get Started button.
-        Spacer(modifier = Modifier.height(120.dp))
+        Spacer(Modifier.weight(1f))
+        Dots(count = lastPage, current = index)
+        Spacer(Modifier.height(16.dp))
+        PrimaryButton(
+            text = if (index == lastPage) {
+                stringResource(R.string.get_started)
+            } else {
+                stringResource(R.string.next)
+            },
+            onClick = onNext,
+            cornerRadius = 16.dp
+        )
+        Spacer(Modifier.height(24.dp))
     }
 }
 
-/** Page 0 of the pager: language + theme pickers, "Let's start" advances the pager. */
 @Composable
 private fun PersonalizePage(
     darkTheme: Boolean,
     onThemeChange: (Boolean) -> Unit,
+    language: String,
+    onLanguageChange: (String) -> Unit,
     onLetsStart: () -> Unit
 ) {
-    var language by remember { mutableStateOf("English") }
+    val c = eventlyColors()
 
     Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 24.dp)
+            .background(c.page)
+            .padding(horizontal = 16.dp)
     ) {
-        Spacer(modifier = Modifier.height(56.dp))
-        Image(
-            painter = painterResource(if (darkTheme) R.drawable.img_onb_1_dark else R.drawable.img_onb_1_light),
-            contentDescription = "Personalize your experience",
-            contentScale = ContentScale.Fit,
+        Spacer(Modifier.height(24.dp))
+        Header(showBack = false, showSkip = false, onBack = { }, onSkip = { })
+        Spacer(Modifier.height(8.dp))
+        OnboardingIllustration(
+            imageRes = if (darkTheme) R.drawable.img_onb_1_dark else R.drawable.img_onb_1_light,
+            contentDescription = stringResource(R.string.cd_personalize),
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f)
+                .height(320.dp)
         )
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(Modifier.height(16.dp))
         Text(
-            text = "Personalize Your Experience",
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground,
-            textAlign = TextAlign.Center
+            text = stringResource(R.string.personalize_title),
+            fontSize = 20.sp,
+            lineHeight = 28.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = c.text
         )
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(Modifier.height(8.dp))
         Text(
-            text = "Choose your preferred theme and language to get started with a " +
-                "comfortable, tailored experience that suits your style.",
+            text = stringResource(R.string.personalize_desc),
             fontSize = 14.sp,
-            lineHeight = 22.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center
+            lineHeight = 24.sp,
+            color = c.body
         )
-        Spacer(modifier = Modifier.height(24.dp))
-
-        PickerRow(label = "Language") {
-            OptionPill(text = "English", selected = language == "English") { language = "English" }
-            Spacer(modifier = Modifier.width(8.dp))
-            OptionPill(text = "Arabic", selected = language == "Arabic") { language = "Arabic" }
+        Spacer(Modifier.weight(1f))
+        SegmentedRow(label = stringResource(R.string.label_language)) {
+            Pill(
+                selected = language == LanguagePreferences.ENGLISH,
+                text = stringResource(R.string.language_english),
+                onClick = { onLanguageChange(LanguagePreferences.ENGLISH) }
+            )
+            Spacer(Modifier.width(8.dp))
+            Pill(
+                selected = language == LanguagePreferences.ARABIC,
+                text = stringResource(R.string.language_arabic),
+                onClick = { onLanguageChange(LanguagePreferences.ARABIC) }
+            )
         }
-        Spacer(modifier = Modifier.height(16.dp))
-        PickerRow(label = "Theme") {
-            OptionPill(text = "\u2600\uFE0F", selected = !darkTheme) { onThemeChange(false) }
-            Spacer(modifier = Modifier.width(8.dp))
-            OptionPill(text = "\uD83C\uDF19", selected = darkTheme) { onThemeChange(true) }
+        Spacer(Modifier.height(12.dp))
+        SegmentedRow(label = stringResource(R.string.label_theme)) {
+            Pill(selected = !darkTheme, icon = Icons.Filled.LightMode, onClick = { onThemeChange(false) })
+            Spacer(Modifier.width(8.dp))
+            Pill(selected = darkTheme, icon = Icons.Filled.DarkMode, onClick = { onThemeChange(true) })
         }
-        Spacer(modifier = Modifier.height(24.dp))
-
-        AppButton(text = "Let's start", onClick = onLetsStart)
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(Modifier.height(20.dp))
+        PrimaryButton(
+            text = stringResource(R.string.lets_start),
+            onClick = onLetsStart,
+            cornerRadius = 16.dp
+        )
+        Spacer(Modifier.height(24.dp))
     }
 }
 
 @Composable
-private fun PickerRow(
+private fun Header(
+    showBack: Boolean,
+    showSkip: Boolean,
+    onBack: () -> Unit,
+    onSkip: () -> Unit
+) {
+    val c = eventlyColors()
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(32.dp)
+    ) {
+        if (showBack) {
+            Box(
+                modifier = Modifier
+                    .size(32.dp)
+                    .background(c.surface, RoundedCornerShape(8.dp))
+                    .border(1.dp, c.hairline, RoundedCornerShape(8.dp))
+                    .clickable(onClick = onBack),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = backIcon(),
+                    contentDescription = stringResource(R.string.back),
+                    tint = c.primary,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+        Image(
+            painter = painterResource(
+                if (c.isDark) R.drawable.img_wordmark_dark else R.drawable.img_wordmark_light
+            ),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .align(Alignment.Center)
+                .width(140.dp)
+                .height(26.dp)
+        )
+        if (showSkip) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .height(32.dp)
+                    .background(c.surface, RoundedCornerShape(8.dp))
+                    .border(1.dp, c.hairline, RoundedCornerShape(8.dp))
+                    .clickable(onClick = onSkip)
+                    .padding(horizontal = 12.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = stringResource(R.string.skip),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = c.primary
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SegmentedRow(
     label: String,
     content: @Composable () -> Unit
 ) {
+    val c = eventlyColors()
     Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             text = label,
             fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
+            fontWeight = FontWeight.Medium,
+            color = c.text,
+            modifier = Modifier.weight(1f)
         )
-        Row { content() }
+        Row {
+            content()
+        }
     }
 }
 
 @Composable
-private fun OptionPill(
-    text: String,
+private fun Pill(
     selected: Boolean,
+    text: String = "",
+    icon: ImageVector? = null,
     onClick: () -> Unit
 ) {
-    val shape = RoundedCornerShape(12.dp)
-    val background = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface
-    val textColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary
-    Text(
-        text = text,
-        fontSize = 15.sp,
-        fontWeight = FontWeight.Medium,
-        color = textColor,
-        textAlign = TextAlign.Center,
+    val c = eventlyColors()
+    Row(
         modifier = Modifier
-            .clip(shape)
-            .background(background)
-            .border(1.dp, MaterialTheme.colorScheme.outline, shape)
+            .height(28.dp)
+            .background(if (selected) c.primary else c.surface, RoundedCornerShape(10.dp))
+            .border(1.dp, if (selected) c.primary else c.hairline, RoundedCornerShape(10.dp))
             .clickable(onClick = onClick)
-            .padding(horizontal = 20.dp, vertical = 10.dp)
+            .padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (icon != null) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = if (selected) Color.White else c.primary,
+                modifier = Modifier.size(16.dp)
+            )
+        } else {
+            Text(
+                text = text,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Medium,
+                color = if (selected) Color.White else c.primary
+            )
+        }
+    }
+}
+
+@Composable
+private fun Dots(count: Int, current: Int) {
+    val c = eventlyColors()
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        for (i in 1..count) {
+            if (i == current) {
+                Box(
+                    modifier = Modifier
+                        .size(width = 21.dp, height = 8.dp)
+                        .background(c.primary, RoundedCornerShape(4.dp))
+                )
+            } else {
+                Box(
+                    modifier = Modifier
+                        .size(8.dp)
+                        .background(Color(0xFFB9B9B9), CircleShape)
+                )
+            }
+            if (i < count) {
+                Spacer(Modifier.width(6.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun OnboardingIllustration(
+    imageRes: Int,
+    contentDescription: String,
+    modifier: Modifier = Modifier
+) {
+    Image(
+        painter = painterResource(imageRes),
+        contentDescription = contentDescription,
+        contentScale = ContentScale.Fit,
+        modifier = modifier
     )
 }

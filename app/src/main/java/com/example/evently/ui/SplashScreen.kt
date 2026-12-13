@@ -9,8 +9,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -20,21 +21,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.evently.R
+import com.example.evently.ui.theme.eventlyColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.font.FontWeight
-
 
 @Composable
 fun SplashScreen(
     darkTheme: Boolean,
     onTimeout: () -> Unit
 ) {
-    val logoRes = if (darkTheme) R.drawable.logo_evently_dark else R.drawable.logo_evently_light
+    val c = eventlyColors()
+    val markRes = if (darkTheme) R.drawable.img_wordmark_dark else R.drawable.img_wordmark_light
     val logoAlpha = remember { Animatable(0f) }
     val logoScale = remember { Animatable(0.8f) }
 
@@ -48,15 +51,16 @@ fun SplashScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(c.page)
     ) {
         Image(
-            painter = painterResource(logoRes),
-            contentDescription = "Evently logo",
-            contentScale = ContentScale.FillWidth,
+            painter = painterResource(markRes),
+            contentDescription = stringResource(R.string.cd_evently_logo),
+            contentScale = ContentScale.Fit,
             modifier = Modifier
                 .align(Alignment.Center)
-                .fillMaxWidth(0.65f)
+                .width(307.dp)
+                .height(57.dp)
                 .graphicsLayer {
                     alpha = logoAlpha.value
                     scaleX = logoScale.value
@@ -71,12 +75,12 @@ fun SplashScreen(
                 .graphicsLayer { alpha = logoAlpha.value }
         ) {
             Text(
-                text = "Supervised by Mohamed Fahmy, Yousef Mohamed, Abdullah Essam, Khaled Eldesoky, Ahmed Elomda",
+                text = stringResource(R.string.splash_credit),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center,
                 lineHeight = 18.sp,
-                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
+                color = c.body,
                 modifier = Modifier.padding(horizontal = 32.dp)
             )
         }

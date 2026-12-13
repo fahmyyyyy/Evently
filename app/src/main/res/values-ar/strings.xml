@@ -1,0 +1,262 @@
+<resources>
+
+    <string name="app_name">"Evently"</string>
+
+
+    <string name="splash_credit">"بإشراف محمد فهمي، يوسف محمد، عبد الله عصام، خالد الدسوقي، أحمد العمدة"</string>
+
+    <string name="cd_evently_logo">"شعار Evently"</string>
+
+    <string name="onb_title_1">"لاقي فعاليات تلهمك"</string>
+
+    <string name="onb_desc_1">"ادخل عالم من الفعاليات معمولة على مقاس اهتماماتك. سواء بتحب الحفلات الحية، ورش الفن، أو التعارف المهني، أو بس تجرب حاجات جديدة، عندنا حاجة لكل حد. اقتراحاتنا المختارة هتساعدك تكتشف وتتواصل وتستفيد بأقصى حاجة من كل فرصة حواليك."</string>
+
+    <string name="onb_title_2">"نظّم فعاليتك من غير تعب"</string>
+
+    <string name="onb_desc_2">"شيل عنك تعب التنظيم بأدوات تخطيط كلها في مكان واحد. من تجهيز الدعوات وإدارة الردود لحد التذكيرات وترتيب التفاصيل، إحنا مغطينك. خطط وانت مرتاح وركز على اللي يهم: إنك تعمل تجربة ما تتنسيش ليك ولضيوفك."</string>
+
+    <string name="onb_title_3">"اتواصل مع أصحابك وشارك اللحظات"</string>
+
+    <string name="onb_desc_3">"خلي كل فعالية تفضل في الذاكرة بمشاركتها مع غيرك. التطبيق بيخليك تعزم أصحابك، تخلي الكل في الصورة، وتحتفلوا باللحظة مع بعض. صوّر وشارك الحماس مع اللي حواليك عشان ترجع تفتكر أحلى اللحظات والذكريات."</string>
+
+    <string name="personalize_title">"خصّص تجربتك"</string>
+
+    <string name="personalize_desc">"اختار الثيم واللغة اللي تحبها عشان تبدأ بتجربة مريحة على مزاجك."</string>
+
+    <string name="cd_personalize">"خصّص تجربتك"</string>
+
+    <string name="label_theme">"الثيم"</string>
+
+    <string name="lets_start">"يلا نبدأ"</string>
+
+    <string name="next">"التالي"</string>
+
+    <string name="get_started">"ابدأ"</string>
+
+    <string name="skip">"تخطي"</string>
+
+    <string name="back">"رجوع"</string>
+
+    <string name="language_english">"English"</string>
+
+    <string name="language_arabic">"العربية"</string>
+
+    <string name="label_language">"اللغة"</string>
+
+    <string name="login_title">"ادخل على حسابك"</string>
+
+    <string name="register_title">"اعمل حسابك"</string>
+
+    <string name="forgot_title">"نسيت كلمة السر"</string>
+
+    <string name="ph_email">"اكتب إيميلك"</string>
+
+    <string name="ph_password">"اكتب كلمة السر"</string>
+
+    <string name="ph_name">"اكتب اسمك"</string>
+
+    <string name="ph_confirm_password">"أكد كلمة السر"</string>
+
+    <string name="forget_password_q">"نسيت كلمة السر؟"</string>
+
+    <string name="login">"تسجيل الدخول"</string>
+
+    <string name="signup">"سجّل"</string>
+
+    <string name="sign_up">"إنشاء حساب"</string>
+
+    <string name="no_account">"معندكش حساب؟ "</string>
+
+    <string name="have_account">"عندك حساب بالفعل؟ "</string>
+
+    <string name="or">"أو"</string>
+
+    <string name="login_google">"تسجيل الدخول بجوجل"</string>
+
+    <string name="signup_google">"إنشاء حساب بجوجل"</string>
+
+    <string name="creating">"جاري الإنشاء..."</string>
+
+    <string name="forgot_sent">"لو الإيميل متسجل، هيتبعتله خطوات الاستعادة"</string>
+
+    <string name="reset_password">"استعادة كلمة السر"</string>
+
+    <string name="cd_show_password">"إظهار كلمة السر"</string>
+
+    <string name="cd_hide_password">"إخفاء كلمة السر"</string>
+
+    <string name="error_email_required">"الإيميل مطلوب"</string>
+
+    <string name="error_invalid_email">"الإيميل مش صحيح"</string>
+
+    <string name="error_password_required">"كلمة السر مطلوبة"</string>
+
+    <string name="error_password_short">"6 حروف على الأقل"</string>
+
+    <string name="error_name_required">"الاسم مطلوب"</string>
+
+    <string name="error_confirm_required">"أكد كلمة السر"</string>
+
+    <string name="error_password_mismatch">"كلمتين السر مش زي بعض"</string>
+
+    <string name="error_sign_in">"مش قادرين نسجل الدخول"</string>
+
+    <string name="error_create_account">"مش قادرين نعمل الحساب"</string>
+
+    <string name="error_valid_email">"اكتب إيميل صحيح"</string>
+
+    <string name="error_send_email">"مش قادرين نبعت الإيميل"</string>
+
+    <string name="error_save_name">"مش قادرين نحفظ اسمك"</string>
+
+    <string name="welcome_back">"أهلاً بيك تاني"</string>
+
+    <string name="cd_switch_theme">"تغيير الثيم"</string>
+
+    <string name="empty_no_events">"مفيش فعاليات لسه"</string>
+
+    <string name="empty_nothing_in">"مفيش حاجة في %1$s"</string>
+
+    <string name="empty_add_first">"دوس على زرار + عشان تضيف أول واحدة."</string>
+
+    <string name="category_all">"الكل"</string>
+
+    <string name="category_music">"موسيقى"</string>
+
+    <string name="category_sports">"رياضة"</string>
+
+    <string name="category_technology">"تكنولوجيا"</string>
+
+    <string name="category_business">"بيزنس"</string>
+
+    <string name="category_art">"فن"</string>
+
+    <string name="category_food">"أكل"</string>
+
+    <string name="category_education">"تعليم"</string>
+
+    <string name="category_other">"غير ذلك"</string>
+
+    <string name="search_placeholder">"دوّر على فعالية"</string>
+
+    <string name="empty_no_favourites">"مفيش مفضلة لسه"</string>
+
+    <string name="empty_nothing_matches">"مفيش حاجة اسمها %1$s"</string>
+
+    <string name="empty_favourites_hint">"دوس على القلب في أي فعالية عشان تفضل هنا."</string>
+
+    <string name="cd_add_favourite">"أضف للمفضلة"</string>
+
+    <string name="cd_remove_favourite">"شيل من المفضلة"</string>
+
+    <string name="details_title">"تفاصيل الفعالية"</string>
+
+    <string name="cd_favourite">"المفضلة"</string>
+
+    <string name="cd_edit_event">"تعديل الفعالية"</string>
+
+    <string name="cd_delete_event">"حذف الفعالية"</string>
+
+    <string name="error_load_event">"مش قادرين نحمّل الفعالية دي."</string>
+
+    <string name="event_unavailable">"الفعالية مش متاحة"</string>
+
+    <string name="action_back_home">"رجوع للرئيسية"</string>
+
+    <string name="label_description">"الوصف"</string>
+
+    <string name="no_description">"مفيش وصف لسه."</string>
+
+    <string name="by_organiser">"بواسطة %1$s"</string>
+
+    <string name="error_update_favourites">"مش قادرين نحدّث المفضلة."</string>
+
+    <string name="error_delete_event">"مش قادرين نحذف الفعالية."</string>
+
+    <string name="dialog_delete_title">"تحذف الفعالية دي؟"</string>
+
+    <string name="dialog_delete_message">"هتتشال للكل. مش هينفع ترجع تاني."</string>
+
+    <string name="delete">"حذف"</string>
+
+    <string name="cancel">"إلغاء"</string>
+
+    <string name="date_tbc">"الميعاد لسه مش محدد"</string>
+
+    <string name="add_event">"إضافة فعالية"</string>
+
+    <string name="edit_event">"تعديل الفعالية"</string>
+
+    <string name="cd_add_event">"إضافة فعالية"</string>
+
+    <string name="error_load_form">"مش قادرين نحمّل الفعالية دي"</string>
+
+    <string name="label_title">"العنوان"</string>
+
+    <string name="ph_event_title">"عنوان الفعالية"</string>
+
+    <string name="ph_event_description">"وصف الفعالية...."</string>
+
+    <string name="label_location">"المكان"</string>
+
+    <string name="ph_location">"فين؟"</string>
+
+    <string name="label_event_date">"تاريخ الفعالية"</string>
+
+    <string name="ph_choose_date">"اختار التاريخ"</string>
+
+    <string name="label_event_time">"وقت الفعالية"</string>
+
+    <string name="ph_choose_time">"اختار الوقت"</string>
+
+    <string name="save_changes">"حفظ التعديلات"</string>
+
+    <string name="dialog_event_date">"تاريخ الفعالية"</string>
+
+    <string name="ph_date_format">"dd/mm/yyyy"</string>
+
+    <string name="dialog_event_time">"وقت الفعالية"</string>
+
+    <string name="ph_start_time">"البداية hh:mm"</string>
+
+    <string name="ph_end_time">"النهاية hh:mm"</string>
+
+    <string name="done">"تم"</string>
+
+    <string name="error_title_required">"العنوان مطلوب"</string>
+
+    <string name="error_location_required">"المكان مطلوب"</string>
+
+    <string name="error_date_required">"التاريخ مطلوب"</string>
+
+    <string name="error_date_format">"استخدم dd/mm/yyyy"</string>
+
+    <string name="error_start_required">"وقت البداية مطلوب"</string>
+
+    <string name="error_end_required">"وقت النهاية مطلوب"</string>
+
+    <string name="error_time_format">"استخدم نظام 24 ساعة hh:mm"</string>
+
+    <string name="error_check_datetime">"راجع التاريخ والوقت"</string>
+
+    <string name="error_end_after_start">"وقت النهاية لازم يكون بعد البداية"</string>
+
+    <string name="error_save_event">"مش قادرين نحفظ الفعالية"</string>
+
+    <string name="cd_edit_name">"تعديل اسمك"</string>
+
+    <string name="dark_mode">"الوضع الليلي"</string>
+
+    <string name="logout">"تسجيل الخروج"</string>
+
+    <string name="your_name">"اسمك"</string>
+
+    <string name="save">"حفظ"</string>
+
+    <string name="tab_home">"الرئيسية"</string>
+
+    <string name="tab_favorite">"المفضلة"</string>
+
+    <string name="tab_profile">"حسابي"</string>
+
+</resources>

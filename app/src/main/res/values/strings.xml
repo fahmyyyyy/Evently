@@ -1,3 +1,262 @@
 <resources>
-    <string name="app_name">Evently</string>
+
+    <string name="app_name">"Evently"</string>
+
+
+    <string name="splash_credit">"Supervised by Mohamed Fahmy, Yousef Mohamed, Abdullah Essam, Khaled Eldesoky, Ahmed Elomda"</string>
+
+    <string name="cd_evently_logo">"Evently logo"</string>
+
+    <string name="onb_title_1">"Find Events That Inspire You"</string>
+
+    <string name="onb_desc_1">"Dive into a world of events crafted to fit your unique interests. Whether you\'re into live music, art workshops, professional networking, or simply discovering new experiences, we have something for everyone. Our curated recommendations will help you explore, connect, and make the most of every opportunity around you."</string>
+
+    <string name="onb_title_2">"Effortless Event Planning"</string>
+
+    <string name="onb_desc_2">"Take the hassle out of organizing events with our all-in-one planning tools. From setting up invites and managing RSVPs to scheduling reminders and coordinating details, we\'ve got you covered. Plan with ease and focus on what matters - creating an unforgettable experience for you and your guests."</string>
+
+    <string name="onb_title_3">"Connect with Friends &amp; Share Moments"</string>
+
+    <string name="onb_desc_3">"Make every event memorable by sharing the experience with others. Our platform lets you invite friends, keep everyone in the loop, and celebrate moments together. Capture and share the excitement with your network, so you can relive the highlights and cherish the memories."</string>
+
+    <string name="personalize_title">"Personalize Your Experience"</string>
+
+    <string name="personalize_desc">"Choose your preferred theme and language to get started with a comfortable, tailored experience that suits your style."</string>
+
+    <string name="cd_personalize">"Personalize your experience"</string>
+
+    <string name="label_theme">"Theme"</string>
+
+    <string name="lets_start">"Let\'s start"</string>
+
+    <string name="next">"Next"</string>
+
+    <string name="get_started">"Get started"</string>
+
+    <string name="skip">"Skip"</string>
+
+    <string name="back">"Back"</string>
+
+    <string name="language_english">"English"</string>
+
+    <string name="language_arabic">"العربية"</string>
+
+    <string name="label_language">"Language"</string>
+
+    <string name="login_title">"Login to your account"</string>
+
+    <string name="register_title">"Create your account"</string>
+
+    <string name="forgot_title">"Forget Password"</string>
+
+    <string name="ph_email">"Enter your email"</string>
+
+    <string name="ph_password">"Enter your password"</string>
+
+    <string name="ph_name">"Enter your name"</string>
+
+    <string name="ph_confirm_password">"Confirm your password"</string>
+
+    <string name="forget_password_q">"Forget Password?"</string>
+
+    <string name="login">"Login"</string>
+
+    <string name="signup">"Signup"</string>
+
+    <string name="sign_up">"Sign up"</string>
+
+    <string name="no_account">"Don\'t have an account ? "</string>
+
+    <string name="have_account">"Already have an account? "</string>
+
+    <string name="or">"Or"</string>
+
+    <string name="login_google">"Login with Google"</string>
+
+    <string name="signup_google">"Sign up with Google"</string>
+
+    <string name="creating">"Creating..."</string>
+
+    <string name="forgot_sent">"If the email is registered, instructions will be sent"</string>
+
+    <string name="reset_password">"Reset password"</string>
+
+    <string name="cd_show_password">"Show password"</string>
+
+    <string name="cd_hide_password">"Hide password"</string>
+
+    <string name="error_email_required">"Email is required"</string>
+
+    <string name="error_invalid_email">"Invalid email"</string>
+
+    <string name="error_password_required">"Password is required"</string>
+
+    <string name="error_password_short">"At least 6 characters"</string>
+
+    <string name="error_name_required">"Name is required"</string>
+
+    <string name="error_confirm_required">"Confirm your password"</string>
+
+    <string name="error_password_mismatch">"Passwords do not match"</string>
+
+    <string name="error_sign_in">"Could not sign in"</string>
+
+    <string name="error_create_account">"Could not create the account"</string>
+
+    <string name="error_valid_email">"Enter a valid email"</string>
+
+    <string name="error_send_email">"Could not send the email"</string>
+
+    <string name="error_save_name">"Could not save your name"</string>
+
+    <string name="welcome_back">"Welcome Back"</string>
+
+    <string name="cd_switch_theme">"Switch theme"</string>
+
+    <string name="empty_no_events">"No events yet"</string>
+
+    <string name="empty_nothing_in">"Nothing in %1$s"</string>
+
+    <string name="empty_add_first">"Tap the plus button to add the first one."</string>
+
+    <string name="category_all">"All"</string>
+
+    <string name="category_music">"Music"</string>
+
+    <string name="category_sports">"Sports"</string>
+
+    <string name="category_technology">"Technology"</string>
+
+    <string name="category_business">"Business"</string>
+
+    <string name="category_art">"Art"</string>
+
+    <string name="category_food">"Food"</string>
+
+    <string name="category_education">"Education"</string>
+
+    <string name="category_other">"Other"</string>
+
+    <string name="search_placeholder">"Search for event"</string>
+
+    <string name="empty_no_favourites">"No favourites yet"</string>
+
+    <string name="empty_nothing_matches">"Nothing matches %1$s"</string>
+
+    <string name="empty_favourites_hint">"Tap the heart on an event to keep it here."</string>
+
+    <string name="cd_add_favourite">"Add to favourites"</string>
+
+    <string name="cd_remove_favourite">"Remove from favourites"</string>
+
+    <string name="details_title">"Event details"</string>
+
+    <string name="cd_favourite">"Favourite"</string>
+
+    <string name="cd_edit_event">"Edit event"</string>
+
+    <string name="cd_delete_event">"Delete event"</string>
+
+    <string name="error_load_event">"This event could not be loaded."</string>
+
+    <string name="event_unavailable">"Event not available"</string>
+
+    <string name="action_back_home">"Back to Home"</string>
+
+    <string name="label_description">"Description"</string>
+
+    <string name="no_description">"No description yet."</string>
+
+    <string name="by_organiser">"By %1$s"</string>
+
+    <string name="error_update_favourites">"Could not update your favourites."</string>
+
+    <string name="error_delete_event">"Could not delete the event."</string>
+
+    <string name="dialog_delete_title">"Delete this event?"</string>
+
+    <string name="dialog_delete_message">"It is removed for everyone. This cannot be undone."</string>
+
+    <string name="delete">"Delete"</string>
+
+    <string name="cancel">"Cancel"</string>
+
+    <string name="date_tbc">"Date to be confirmed"</string>
+
+    <string name="add_event">"Add event"</string>
+
+    <string name="edit_event">"Edit event"</string>
+
+    <string name="cd_add_event">"Add event"</string>
+
+    <string name="error_load_form">"Could not load this event"</string>
+
+    <string name="label_title">"Title"</string>
+
+    <string name="ph_event_title">"Event Title"</string>
+
+    <string name="ph_event_description">"Event Description...."</string>
+
+    <string name="label_location">"Location"</string>
+
+    <string name="ph_location">"Where is it?"</string>
+
+    <string name="label_event_date">"Event Date"</string>
+
+    <string name="ph_choose_date">"Choose date"</string>
+
+    <string name="label_event_time">"Event Time"</string>
+
+    <string name="ph_choose_time">"Choose time"</string>
+
+    <string name="save_changes">"Save changes"</string>
+
+    <string name="dialog_event_date">"Event date"</string>
+
+    <string name="ph_date_format">"dd/mm/yyyy"</string>
+
+    <string name="dialog_event_time">"Event time"</string>
+
+    <string name="ph_start_time">"Start hh:mm"</string>
+
+    <string name="ph_end_time">"End hh:mm"</string>
+
+    <string name="done">"Done"</string>
+
+    <string name="error_title_required">"Title is required"</string>
+
+    <string name="error_location_required">"Location is required"</string>
+
+    <string name="error_date_required">"Date is required"</string>
+
+    <string name="error_date_format">"Use dd/mm/yyyy"</string>
+
+    <string name="error_start_required">"Start time is required"</string>
+
+    <string name="error_end_required">"End time is required"</string>
+
+    <string name="error_time_format">"Use 24 hour hh:mm"</string>
+
+    <string name="error_check_datetime">"Check the date and the times"</string>
+
+    <string name="error_end_after_start">"End time must be after the start"</string>
+
+    <string name="error_save_event">"Could not save the event"</string>
+
+    <string name="cd_edit_name">"Edit your name"</string>
+
+    <string name="dark_mode">"Dark mode"</string>
+
+    <string name="logout">"Logout"</string>
+
+    <string name="your_name">"Your name"</string>
+
+    <string name="save">"Save"</string>
+
+    <string name="tab_home">"Home"</string>
+
+    <string name="tab_favorite">"Favorite"</string>
+
+    <string name="tab_profile">"Profile"</string>
+
 </resources>
